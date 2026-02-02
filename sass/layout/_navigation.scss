@@ -1,0 +1,161 @@
+.nav-parent {
+    background-color: transparent;
+    position: relative;
+    
+    @include respond(tab-port) {
+        height: 5.6vh;
+    }
+    
+    @include respond(phone) {
+        height: auto;
+    }
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    padding: 1.8rem 0;
+    
+    @include respond(phone) {
+        align-items: center;
+    }
+    
+    &__logo img {
+        display: block;
+        max-width: 16rem;
+        width: 100%;
+        
+        @include respond(phone) {
+            max-width: 22rem;
+        }
+    }
+    
+    &__list {
+        display: flex;
+        align-items: center;
+        
+        @include respond(tab-port) {
+            position: absolute;
+            top: 70px;
+            right: 0;
+            z-index: 7;
+            height: calc(100vh - 70px);
+            background-color: rgba($color-black, .25);
+            opacity: 0;
+            justify-content: flex-start;
+            align-items: stretch;
+            flex-direction: column;
+            width: 100%;
+            transform: translateX(100%);
+            transition: all .4s ease-in;
+        }
+    
+        &.active {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            
+            @include respond(tab-port) {
+                flex-direction: column;
+                align-items: flex-end;
+                padding: 30px 40px;
+                background-color: $color-white;
+                border-radius: 0 0 12px 12px;
+            }
+        }
+    }
+    
+    &__item {
+        margin: 0 4.2rem 0 0;
+        
+        @include respond(tab-port) {
+            margin: 2rem 0;
+            opacity: 0;
+        }
+        
+        &:last-child {
+            margin-right: 0;
+    
+            @include respond(tab-port) {
+                margin: 2rem 0;
+            }
+        }
+    }
+    
+    &__link {
+        text-decoration: none;
+        font-family: 'Roobert-Medium', sans-serif;
+        font-size: 1.6rem;
+        font-style: normal;
+        //color: $color-gray-blue;
+        color: $color-black;
+        transition: color .2s linear;
+        
+        @include respond(tab-port) {
+            color: $color-gray-dark-5;
+            font-size: 18px;
+        }
+    }
+    
+    &__buttons {
+        display: flex;
+        
+        @include respond(tab-port) {
+            flex: 1;
+        }
+        
+        .trade-now-btn {
+            //margin-left: 2rem;
+    
+            @include respond(tab-port) {
+                margin-left: auto;
+                margin-right: 3rem;
+            }
+            
+            @include respond(phone) {
+                margin-left: auto;
+                margin-right: 2rem;
+                width: 19.6rem;
+                padding: 2.3rem 0;
+                font-size: 16px;
+            }
+        }
+    }
+    
+    &__burger {
+        display: none;
+        cursor: pointer;
+        
+        @include respond(tab-port) {
+            display: block;
+        }
+    
+        &--line {
+            width: 25px;
+            height: 3px;
+            background-color: $color-gray-blue;
+            margin: 5px;
+            transition: all .3s ease;
+        }
+    
+        &.toggle {
+            .nav__burger--line-1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+        
+            .nav__burger--line-2 {
+                opacity: 0;
+            }
+        
+            .nav__burger--line-3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+        }
+    }
+}

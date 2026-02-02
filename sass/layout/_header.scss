@@ -1,0 +1,190 @@
+.header {
+    width: 100%;
+    height: 98rem;
+    padding-top: 11rem;
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: contain;
+    overflow: hidden;
+    
+    position: relative;
+    
+    #heroAnimation {
+        position: absolute;
+        right: 0;
+        bottom: -2px;
+        width: 91%;
+        
+        @include respond(phone) {
+            display: none;
+        }
+    }
+    
+    @include respond(huge-desktop) {
+        height: 100vh;
+    }
+    
+    @include respond(laptop) {
+        background-image: url("../img/hero-background-laptop.jpg");
+        background-position: top -60px right;
+        padding-top: 6rem;
+    }
+    
+    @include respond(tab-port) {
+        height: 100vh;
+    }
+    
+    @include respond(phone) {
+        background-image: none;
+        padding-top: 2rem;
+        
+        .heading-tertiary {
+            font-size: 16px;
+        }
+        
+        .heading-primary {
+            font-size: 46px;
+        }
+        
+        .heading-secondary {
+            font-size: 21px;
+        }
+    }
+    
+    .heading-primary,
+    .heading-tertiary {
+        margin-bottom: 2rem;
+    }
+    
+    .heading-secondary {
+        margin-bottom: 6rem;
+        letter-spacing: -0.01em;
+    }
+    
+    .trade-now-btn {
+        width: 23.6rem;
+        font-size: 2.4rem;
+        padding: 1.8rem 0;
+        
+        span {
+            padding-bottom: 0.5rem;
+        }
+        
+        &:hover {
+            padding: 1.8rem 2rem 1.8rem 0;
+        }
+        
+        &::after {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+    }
+    
+    .sign-up-form {
+        @include respond(phone) {
+            padding: 1rem 1rem 1rem 2.6rem;
+            height: auto;
+            width: 100%;
+        }
+        
+        &.desktop {
+            display: flex;
+            
+            @include respond(tab-port) {
+                display: none;
+            }
+        }
+        
+        &.mobile {
+            display: none;
+            
+            @include respond(tab-port) {
+                display: flex;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+            }
+        }
+    }
+    
+    &__flex {
+        display: flex;
+        align-items: flex-start;
+        
+        @include respond(tab-port) {
+            flex-direction: column;
+        }
+    }
+    
+    &__item {
+        position: relative;
+        
+        @include respond(phone) {
+            width: 100%;
+        }
+        
+        &:first-child {
+            margin-right: 10rem;
+            
+            @include respond(laptop) {
+                margin-right: 0;
+            }
+        }
+        
+        &:last-child {
+            margin-left: 2rem;
+            
+            @include respond(laptop) {
+                margin-left: 0;
+            }
+            
+            @include respond(tab-port) {
+                margin: 9rem 0 0 0;
+            }
+            
+            @include respond(phone) {
+                margin: 0;
+                height: 350px;
+            }
+        }
+    }
+    
+    &__card {
+        position: absolute;
+        display: none;
+        
+        @include respond(phone) {
+            display: block;
+        }
+        
+        &.header__card-1 {
+            top: 8.2rem;
+            left: -7rem;
+            z-index: 1;
+            
+            img {
+                width: 28.4rem;
+            }
+        }
+        
+        &.header__card-2 {
+            top: 0;
+            left: 20rem;
+            z-index: 3;
+            
+            img {
+                width: 57.2rem;
+            }
+        }
+        
+        &.header__card-3 {
+            top: 21rem;
+            left: 2rem;
+            z-index: 2;
+            
+            img {
+                width: 48.4rem;
+            }
+        }
+    }
+}

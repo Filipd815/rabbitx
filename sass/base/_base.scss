@@ -1,0 +1,51 @@
+*,
+*::after,
+*::before {
+    margin: 0;
+    padding: 0;
+    box-sizing: inherit;
+    -webkit-text-size-adjust: none;
+}
+
+html {
+    font-size: 62.5%; // 1rem = 10px; 10px/16px = 62.5%
+    
+    @include respond(laptop) {
+        font-size: 55%;
+    }
+    
+    @include respond(tab-land) {
+        font-size: 37%;
+    }
+}
+
+body {
+    box-sizing: border-box;
+    background-color: $color-white;
+    overflow-x: hidden;
+
+    &::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: $color-primary;
+    }
+
+    &::-webkit-scrollbar-thumb:window-inactive {
+        background-color: $color-gray-light-2;
+    }
+}
+
+a,
+a:link,
+a:visited {
+    text-decoration: none;
+    display: block;
+}
+
+::selection {
+    background-color: $color-primary;
+    color: $color-white;
+}
+
